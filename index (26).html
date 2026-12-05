@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14253f">
+  <meta name="description" content="See when the next campus shuttle is due and compare walking times at Main Gate.">
+  <title>Next Shuttle · Campus Transport</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0iIzE1Mjk0MiIvPgogIDxnIHN0cm9rZT0iIzkxZTRiYSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSI+CiAgICA8cmVjdCB4PSIxOSIgeT0iMTUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyOSIgcng9IjYiLz4KICAgIDxwYXRoIGQ9Ik0xOSAyOWgyNk0yNSA0NHY1bTE0LTV2NU0yNSAzN2gxbTEyIDBoMSIvPgogIDwvZz4KPC9zdmc+Cg==">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #14243e;
+  --muted: #53647b;
+  --navy: #142943;
+  --line: #dce4ed;
+  --surface: #ffffff;
+  --backdrop: #f4f6fa;
+  --green: #16744d;
+  --mint: #8de6b5;
+  --amber: #f2bc50;
+  --radius: 16px;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--backdrop);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 300px; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+:focus-visible { outline: 3px solid #3474b4; outline-offset: 3px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 3.35vw, 3rem); letter-spacing: -.043em; line-height: 1.08; overflow-wrap: anywhere; }
+h2 { font-size: 1.05rem; line-height: 1.3; }
+svg { display: block; width: 1.2rem; height: 1.2rem; flex: none; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; transform: translateY(-150%); padding: 12px 16px; border-radius: 8px; background: white; }
+.skip-link:focus { transform: translateY(0); }
+
+.sidebar { display: flex; flex-direction: column; position: fixed; width: 226px; inset: 0 auto 0 0; z-index: 2; background: var(--surface); border-right: 1px solid var(--line); padding: 27px 17px 21px; }
+.brand { display: flex; align-items: center; gap: 11px; margin: 1px 3px 36px; }
+.brand-icon { height: 42px; width: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--navy); color: var(--mint); flex: none; }
+.brand-icon svg { width: 24px; height: 24px; }
+.brand strong, .project strong { display: block; font-size: 1rem; letter-spacing: -.026em; }
+.brand small, .project small { display: block; margin-top: 2px; font-size: .73rem; color: var(--muted); }
+.nav-group + .nav-group { margin-top: 25px; }
+.nav-group p { padding: 0 11px; margin: 0 0 8px; font-size: .67rem; font-weight: 750; letter-spacing: .11em; color: var(--muted); text-transform: uppercase; }
+.nav-group a { display: flex; align-items: center; gap: 11px; padding: 12px 11px; border-radius: 8px; color: #495c76; font-size: .865rem; font-weight: 630; margin-bottom: 4px; min-height: 44px; }
+.nav-group a:hover { background: #f2f5f9; }
+.nav-group a[aria-current] { color: #173657; background: #e8eef6; }
+.nav-group a[aria-current] svg { color: #245484; }
+.project { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 16px 5px 1px; border-top: 1px solid var(--line); }
+.project > span:first-child { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #eef2f7; color: #3d5a78; }
+.project strong { font-size: .82rem; }
+
+.workspace { margin-left: 226px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px clamp(24px, 3.1vw, 50px); background: white; border-bottom: 1px solid var(--line); min-height: 69px; }
+.breadcrumb, .top-actions { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .85rem; }
+.breadcrumb strong { color: var(--ink); font-weight: 680; }
+.breadcrumb svg { width: 13px; height: 13px; }
+#clock { font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 6px; }
+main { max-width: 1440px; padding: 31px clamp(24px, 3.1vw, 50px) 24px; margin: 0 auto; }
+.page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 25px; }
+.page-heading p { margin-top: 8px; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.pill { display: inline-flex; align-items: center; gap: 8px; align-self: center; color: var(--green); font-size: .78rem; font-weight: 700; background: #e8f5ee; border: 1px solid #cbe9d8; border-radius: 999px; padding: 7px 12px; white-space: nowrap; }
+.pill i { display: block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill.neutral { color: #52657c; background: #eef2f7; border-color: var(--line); }
+
+.board-grid { display: grid; grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr); gap: 20px; }
+.board-times { display: grid; align-content: start; gap: 17px; min-width: 0; }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: 291px; border-radius: var(--radius); padding: 24px 27px 22px; background: #142841; color: white; box-shadow: 0 3px 8px #0c28491a; }
+.hero canvas, .map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero canvas { z-index: -1; }
+.hero-content { display: flex; min-height: 245px; flex-direction: column; align-items: flex-start; }
+.hero-label { display: flex; align-items: center; gap: 11px; }
+.hero-label h2 { text-transform: uppercase; letter-spacing: .12em; font-size: .76rem; font-weight: 740; color: #e2edf9; }
+.hero-icon { width: 34px; height: 34px; border-radius: 8px; background: #254361; color: var(--mint); display: grid; place-items: center; }
+.countdown { font-size: clamp(4rem, 7.9vw, 7.5rem); font-variant-numeric: tabular-nums; line-height: 1.02; letter-spacing: -.065em; color: var(--mint); font-weight: 760; margin: 10px 0 1px -4px; }
+.countdown-caption { color: #c0d0e2; text-transform: uppercase; font-size: .67rem; font-weight: 700; letter-spacing: .19em; }
+.hero-footer { align-self: stretch; display: flex; align-items: center; gap: 10px; padding-top: 13px; margin-top: auto; border-top: 1px solid #a2bed941; color: #e2eefb; font-size: .84rem; }
+.hero-footer svg { color: #9bc3df; width: 17px; height: 17px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 2px 4px #192c4806; min-width: 0; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.metric { padding: 17px 18px; min-height: 127px; }
+.metric-heading { display: flex; align-items: center; gap: 9px; }
+.metric-heading > span, .route-icon { display: grid; place-items: center; flex: none; width: 29px; height: 29px; border-radius: 8px; color: #2d577e; background: #edf3fa; }
+.metric-heading svg { width: 17px; height: 17px; }
+.metric-heading h2 { font-weight: 660; font-size: .85rem; }
+.metric-value { font-size: clamp(1.4rem, 2.8vw, 2.35rem); line-height: 1.1; font-weight: 740; letter-spacing: -.05em; white-space: nowrap; }
+.metric > .metric-value, .walk-value { margin-top: 9px; }
+.metric-value span { font-size: .5em; font-weight: 690; letter-spacing: 0; margin-left: 4px; }
+.metric-note { color: var(--muted); font-size: .76rem; margin-top: 5px; overflow-wrap: anywhere; }
+.walk-value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; }
+#walk-block { color: #1b6351; font-size: .76rem; font-weight: 720; background: #eaf6ef; border-radius: 5px; padding: 3px 7px; overflow-wrap: anywhere; }
+.walking .metric-heading > span { color: #237759; background: #e9f5ee; }
+
+.route-card { display: flex; flex-direction: column; padding: 17px; min-height: 0; }
+.route-card header { display: flex; gap: 11px; align-items: center; margin-bottom: 15px; }
+.route-icon { width: 36px; height: 36px; }
+.route-card header p { margin-top: 3px; font-size: .77rem; color: var(--muted); }
+.map { position: relative; isolation: isolate; overflow: hidden; border-radius: 11px; flex: 1; min-height: 207px; background: #e9f0ec; border: 1px solid #dce8e1; }
+.map-tag { position: absolute; display: block; max-width: 42%; padding: 5px 8px; background: white; border: 1px solid #d5e2df; border-radius: 6px; font-size: .68rem; line-height: 1.2; font-weight: 750; box-shadow: 0 1px 3px #112b3f1a; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.map-start { top: 68%; left: 21%; transform: translateX(-23%); }
+.map-end { top: 14%; right: 21%; transform: translateX(24%); background: #17354c; border-color: #17354c; color: white; }
+.map-scale { position: absolute; bottom: 8px; right: 8px; color: #435d57; font-size: .62rem; background: #f6fbf8; border-radius: 4px; padding: 2px 5px; }
+.route-stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px 0 1px; gap: 10px; }
+.route-stops > div { display: flex; gap: 8px; align-items: flex-start; }
+.route-stops small { display: block; color: var(--muted); font-size: .7rem; margin-bottom: 3px; }
+.route-stops strong { display: block; font-size: .82rem; overflow-wrap: anywhere; }
+.stop-dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid #2a7467; margin-top: 4px; flex: none; }
+.stop-dot.current { background: #2a7467; }
+
+.notice { display: flex; align-items: center; gap: 13px; padding: 13px 16px; margin-top: 19px; border-radius: 11px; border: 1px solid #f1d69c; background: #fff6e4; }
+.notice-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 9px; background: #fbe7bc; color: #795018; }
+.notice h2 { font-size: .76rem; font-weight: 760; line-height: 1.3; color: #704f1a; }
+.notice p { margin-top: 2px; font-size: .9rem; font-weight: 640; overflow-wrap: anywhere; white-space: pre-wrap; }
+.board-footer { min-height: 45px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px 17px; color: var(--muted); font-size: .75rem; padding: 11px 1px 0; }
+.board-footer > span { display: inline-flex; align-items: center; gap: 6px; }
+.board-footer svg { width: 15px; height: 15px; }
+.board-footer strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.board-code { margin-left: auto; }
+
+.operator-grid, .log-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 19px; align-items: start; }
+.log-layout { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.panel { padding: 23px; }
+.panel-heading { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.panel-heading p { color: var(--muted); font-size: .85rem; line-height: 1.45; margin-top: 3px; }
+.panel-icon { display: grid; flex: none; place-items: center; width: 39px; height: 39px; border-radius: 10px; background: #eaf1fa; color: #2d577d; }
+.panel-icon.green { background: #e5f5ec; color: #20764f; }
+.panel-icon.amber { background: #fff1d4; color: #7c5210; }
+.connect-panel { max-width: 420px; }
+.connect-panel h2 { margin: 12px 0 17px; }
+form > label, .field-grid label, .custom-time > label { display: block; font-size: .84rem; font-weight: 680; margin-bottom: 7px; }
+form > label { margin-top: 0; }
+input[type="text"], input[type="number"], input:not([type]), textarea { padding: 10px 12px; width: 100%; min-height: 43px; border: 1px solid #cbd6e2; border-radius: 8px; background: white; color: var(--ink); }
+textarea { display: block; resize: vertical; line-height: 1.5; }
+input::placeholder, textarea::placeholder { color: #697a92; }
+.code-input { letter-spacing: .32em; font-weight: 750; margin-bottom: 15px; }
+.button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 9px 13px; min-height: 40px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink); font-size: .82rem; font-weight: 690; line-height: 1.25; white-space: nowrap; }
+.button svg, .text-link svg { width: 16px; height: 16px; }
+.button-quiet, .secondary { background: white; border-color: #d5dfeb; }
+.button-quiet:hover, .secondary:hover { background: #eff3f8; }
+.primary { background: var(--amber); border-color: #dda635; color: #2c220d; }
+.primary:hover { background: #ffcb62; }
+.danger { color: #a3252b; background: white; border-color: #e8b9bc; }
+.danger:hover { background: #fdf0f0; }
+.button-row { display: flex; gap: 8px; flex-wrap: wrap; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin: 0 0 9px; font-weight: 720; font-size: .85rem; }
+.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.presets input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.presets span { display: block; text-align: center; background: #fff8e9; border: 1px solid #efd6a2; padding: 10px 4px; border-radius: 8px; color: #725019; font-size: .84rem; font-weight: 670; cursor: pointer; }
+.presets span:hover { background: #ffedc7; }
+.presets input:checked + span { background: #ffd77c; color: #362602; border-color: #a97212; box-shadow: inset 0 0 0 1px #a97212; }
+.presets input:focus-visible + span { outline: 3px solid #3474b4; outline-offset: 2px; }
+.custom-time, .walking-settings { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); margin-bottom: 15px; }
+.walking-settings { border: 0; padding-top: 0; }
+.number-unit { display: flex; position: relative; align-items: center; }
+.number-unit input { padding-right: 40px; appearance: textfield; }
+.number-unit input::-webkit-inner-spin-button { appearance: none; }
+.number-unit > span { position: absolute; right: 12px; font-size: .78rem; font-weight: 500; color: var(--muted); pointer-events: none; }
+.pending-row { padding: 12px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 9px; align-items: center; }
+.pending-row strong, .pending-row small { display: block; font-size: .85rem; }
+.pending-row small { color: var(--muted); font-size: .75rem; margin-top: 3px; }
+.empty { border-radius: 8px; background: #f4f7fa; color: var(--muted); padding: 13px; font-size: .85rem; }
+.text-link { display: inline-flex; align-items: center; gap: 7px; color: #285581; font-size: .82rem; font-weight: 710; margin-top: 11px; }
+.text-link:hover { text-decoration: underline; }
+.character-count { color: var(--muted); font-size: .75rem; text-align: right; margin: 5px 0 11px; }
+.operator-notice { background: #fff6e4; border: 1px solid #efd7a6; border-radius: 8px; padding: 13px; font-size: .9rem; margin-bottom: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.flash { background: #e8f5ed; border: 1px solid #c5e6d0; border-radius: 8px; padding: 10px 12px; margin: 11px 0 0; color: #195b3e; font-size: .85rem; font-weight: 620; }
+.flash.error { background: #fff0ee; border-color: #ecc8c5; color: #942b2e; }
+#connection-alert { margin: 0 0 16px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; text-align: left; font-size: .78rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+thead { color: white; background: var(--navy); }
+td, th { padding: 10px; }
+tbody tr + tr { border-top: 1px solid var(--line); }
+tbody tr:nth-child(even) { background: #f6f8fb; }
+td small { display: block; color: var(--muted); margin-top: 2px; }
+.late { color: #a72b30; font-weight: 680; }
+.early, .on-time { color: #15684a; font-weight: 680; }
+.log-actions { margin-top: 13px; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 11px; }
+.field-grid input, .field-grid .number-unit { margin-top: 5px; display: block; }
+.field-grid .number-unit input { margin-top: 0; }
+.field-grid .number-unit > span { top: 50%; transform: translateY(-50%); }
+dialog { max-width: min(440px, calc(100% - 30px)); color: var(--ink); }
+dialog p { font-size: .91rem; color: var(--muted); margin: 8px 0 15px; }
+dialog::backdrop { background: #13243bbb; }
+
+:fullscreen .sidebar, .board-fullscreen .sidebar { display: none; }
+:fullscreen .workspace, .board-fullscreen .workspace { margin-left: 0; }
+:fullscreen body { min-height: 100vh; }
+:fullscreen .hero, .board-fullscreen .hero { min-height: 310px; }
+:fullscreen .hero-content, .board-fullscreen .hero-content { min-height: 264px; }
+@media (max-width: 1080px) {
+  .sidebar { width: 194px; padding-inline: 13px; }
+  .workspace { margin-left: 194px; }
+  .board-grid { gap: 14px; }
+  .metrics { gap: 12px; }
+  .panel { padding: 18px; }
+  .log-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 830px) {
+  .sidebar { position: static; width: auto; padding: 0 16px; border: 0; border-bottom: 1px solid var(--line); }
+  .workspace { margin-left: 0; }
+  .brand { margin: 13px 0 8px; }
+  .brand-icon { width: 35px; height: 35px; border-radius: 9px; }
+  .brand-icon svg { width: 20px; height: 20px; }
+  .navigation { display: flex; margin: 0 -4px; }
+  .nav-group, .nav-group + .nav-group { display: flex; flex: 1; margin: 0; }
+  .nav-group + .nav-group { flex: 3; }
+  .nav-group p, .project, .breadcrumb > span, .breadcrumb i { display: none; }
+  .nav-group a { flex: 1; justify-content: center; border-radius: 8px 8px 0 0; margin: 0; padding: 6px 4px; text-align: center; gap: 5px; font-size: .78rem; }
+  .nav-group a svg { width: 16px; height: 16px; }
+  .topbar { min-height: 53px; padding: 6px 16px; }
+  main { padding: 21px 16px 18px; }
+  .countdown { font-size: clamp(4.25rem, 11vw, 6.5rem); }
+}
+@media (max-width: 590px) {
+  .nav-group a { flex-direction: column; font-size: .66rem; }
+  .page-heading { margin-bottom: 15px; flex-wrap: wrap; }
+  .page-heading p { margin-top: 5px; font-size: .84rem; }
+  .pill { padding: 5px 8px; font-size: .68rem; }
+  .board-grid, .operator-grid { grid-template-columns: 1fr; }
+  .board-times { gap: 12px; }
+  .hero { min-height: 244px; padding: 17px 17px 18px; }
+  .hero-content { min-height: 207px; }
+  .countdown { font-size: clamp(4rem, 18vw, 6.4rem); }
+  .metric { padding: 12px; min-height: 102px; }
+  .route-card { padding: 13px; }
+  .map { min-height: 222px; }
+  .notice { margin-top: 14px; }
+  .board-footer { font-size: .69rem; }
+  .board-code { margin-left: 0; }
+  .operator-grid, .log-layout { gap: 13px; }
+  .button-quiet { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#board" aria-label="Next Shuttle public board">
+      <span class="brand-icon" data-icon="bus"></span>
+      <span><strong>Next Shuttle</strong><small>Campus Transport</small></span>
+    </a>
+    <nav class="navigation" aria-label="Prototype screens">
+      <div class="nav-group">
+        <a href="#board" data-view="board"><span data-icon="grid"></span><span>Public Board</span></a>
+      </div>
+      <div class="nav-group">
+        <p>Operator controls</p>
+        <a href="#report" data-view="report"><span data-icon="bus"></span><span>Report Shuttle</span></a>
+        <a href="#message" data-view="message"><span data-icon="message"></span><span>Board Message</span></a>
+        <a href="#log" data-view="log"><span data-icon="history"></span><span>Arrival Log</span></a>
+      </div>
+    </nav>
+    <div class="project">
+      <span data-icon="school"></span>
+      <span><strong>Project P05</strong><small>INT335 · Design Thinking</small></span>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Campus Transport</span><i data-icon="chevron"></i><strong id="breadcrumb">Public Board</strong></div>
+      <div class="top-actions">
+        <time id="clock" aria-label="Local time"></time>
+        <button class="button button-quiet" id="fullscreen" type="button"><span data-icon="expand"></span><span id="fullscreen-label">Fullscreen</span></button>
+        <button class="button button-quiet" id="disconnect" type="button" hidden><span data-icon="signout"></span>Disconnect</button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div id="connection-alert" class="flash error" role="status" hidden>Connection interrupted. Trying to reconnect…</div>
+      <section id="view-board" aria-labelledby="stop-name">
+        <header class="page-heading">
+          <div><h1 id="stop-name">Main Gate</h1><p>Shuttle arrivals and walking times</p></div>
+          <div id="board-status" class="pill"><i></i><span>Connecting…</span></div>
+        </header>
+        <div class="board-grid">
+          <div class="board-times">
+            <article class="hero" aria-labelledby="next-label">
+              <canvas id="hero-lines" aria-hidden="true"></canvas>
+              <div class="hero-content">
+                <div class="hero-label"><span class="hero-icon" data-icon="bus"></span><h2 id="next-label">Next shuttle</h2></div>
+                <div id="countdown" class="countdown">--:--</div>
+                <p id="countdown-caption" class="countdown-caption">Minutes : Seconds</p>
+                <div class="hero-footer"><span data-icon="route"></span><span id="departure-note">Waiting for board updates</span></div>
+              </div>
+            </article>
+            <div class="metrics">
+              <article class="card metric">
+                <div class="metric-heading"><span data-icon="clock"></span><h2>Following shuttle</h2></div>
+                <p class="metric-value" id="following">—</p>
+                <p class="metric-note" id="following-note">Estimated arrival</p>
+              </article>
+              <article class="card metric walking">
+                <div class="metric-heading"><span data-icon="walk"></span><h2>Walking time</h2></div>
+                <div class="walk-value"><p class="metric-value" id="walking">—</p><span id="walk-block">Block 56</span></div>
+                <p class="metric-note">On foot from <span id="walk-start">Main Gate</span></p>
+              </article>
+            </div>
+          </div>
+          <article class="card route-card">
+            <header><span class="route-icon" data-icon="route"></span><div><h2>Shuttle route</h2><p>Previous stop to the board</p></div></header>
+            <div class="map">
+              <canvas id="route-map" aria-hidden="true"></canvas>
+              <span class="map-tag map-start" id="map-start" aria-hidden="true">Block 30</span>
+              <span class="map-tag map-end" id="map-end" aria-hidden="true">Main Gate</span>
+              <span class="map-scale" aria-hidden="true">Schematic</span>
+            </div>
+            <div class="route-stops">
+              <div><span class="stop-dot previous"></span><div><small>Previous stop</small><strong id="route-start">Block 30</strong></div></div>
+              <div><span class="stop-dot current"></span><div><small>Board location</small><strong id="route-end">Main Gate</strong></div></div>
+            </div>
+          </article>
+        </div>
+        <article class="notice">
+          <span class="notice-icon" data-icon="announcement"></span>
+          <div><h2>Board update</h2><p id="public-notice">No active announcements.</p></div>
+        </article>
+        <footer class="board-footer">
+          <span><i data-icon="refresh"></i><span>Last updated <strong id="updated">—</strong></span></span>
+          <span>Times are manually reported</span>
+          <span class="board-code"><i data-icon="key"></i>Board code <strong id="public-code">—</strong></span>
+        </footer>
+      </section>
+
+      <section id="view-connect" class="operator-view" aria-labelledby="connect-title" hidden>
+        <header class="page-heading"><div><h1 id="connect-title">Connect to the board</h1><p>Enter the 4-digit code shown on the Public Board.</p></div></header>
+        <div class="card panel connect-panel">
+          <span class="panel-icon" data-icon="key"></span>
+          <h2 id="connect-stop">Main Gate</h2>
+          <form id="connect-form">
+            <label for="code">Board code</label>
+            <input id="code" name="code" class="code-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" placeholder="0000" required>
+            <button class="button primary" type="submit">Connect to board <span data-icon="arrow"></span></button>
+            <p class="flash" role="status" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-report" class="operator-view" aria-labelledby="report-title" hidden>
+        <header class="page-heading"><div><h1 id="report-title">Report Shuttle</h1><p>Update the public countdown when a shuttle leaves the previous stop.</p></div></header>
+        <div class="operator-grid">
+          <article class="card panel">
+            <div class="panel-heading"><span class="panel-icon" data-icon="bus"></span><div><h2>Shuttle left previous stop</h2><p id="report-route">Block 30 → Main Gate</p></div></div>
+            <form id="report-form">
+              <fieldset>
+                <legend>Quick presets</legend>
+                <div class="presets">
+                  <label><input name="preset" type="radio" value="1"><span>1 min</span></label>
+                  <label><input name="preset" type="radio" value="2"><span>2 min</span></label>
+                  <label><input name="preset" type="radio" value="3"><span>3 min</span></label>
+                  <label><input name="preset" type="radio" value="5"><span>5 min</span></label>
+                </div>
+              </fieldset>
+              <div class="custom-time">
+                <label for="custom">Or enter a custom time</label>
+                <div class="number-unit"><input id="custom" name="custom" type="number" min="1" max="120" step="1" placeholder="—" aria-describedby="travel-default"><span>min</span></div>
+                <p class="metric-note" id="travel-default"></p>
+              </div>
+              <button id="report-submit" class="button primary" type="submit">Add Report <span data-icon="arrow"></span></button>
+              <p class="flash" role="status" hidden></p>
+            </form>
+          </article>
+          <article class="card panel">
+            <div class="panel-heading"><span class="panel-icon green" data-icon="route"></span><div><h2>On the way</h2><p>Confirm arrivals as shuttles reach the stop.</p></div></div>
+            <div id="pending"></div>
+            <p class="flash" id="arrival-flash" role="status" hidden></p>
+            <a class="text-link" href="#log">View arrival log <span data-icon="arrow"></span></a>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-message" class="operator-view" aria-labelledby="message-title" hidden>
+        <header class="page-heading"><div><h1 id="message-title">Board Message</h1><p>Keep waiting students informed about delays and route changes.</p></div></header>
+        <div class="operator-grid">
+          <article class="card panel">
+            <div class="panel-heading"><span class="panel-icon" data-icon="message"></span><div><h2>Write an update</h2><p>Only publish verified shuttle information.</p></div></div>
+            <form id="notice-form">
+              <label for="message">Message</label>
+              <textarea id="message" name="notice" maxlength="160" rows="4" placeholder="Shuttle arriving in 5 minutes." required aria-describedby="message-length"></textarea>
+              <div id="message-length" class="character-count">0 / 160</div>
+              <div class="button-row">
+                <button class="button primary" type="submit">Show on Board <span data-icon="arrow"></span></button>
+                <button class="button secondary" type="button" id="clear-message">Clear Message</button>
+              </div>
+              <p class="flash" role="status" hidden></p>
+            </form>
+          </article>
+          <article class="card panel">
+            <div class="panel-heading"><span class="panel-icon amber" data-icon="announcement"></span><div><h2>Current board message</h2><p>What students see on the Public Board.</p></div></div>
+            <div class="operator-notice"><p id="operator-notice">No active announcements.</p></div>
+            <div id="notice-status" class="pill neutral"><i></i><span>No message published</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-log" class="operator-view" aria-labelledby="log-title" hidden>
+        <header class="page-heading"><div><h1 id="log-title">Arrival Log &amp; Settings</h1><p>Review actual arrivals and configure this stop.</p></div><button id="settings-jump" class="button secondary" type="button"><span data-icon="settings"></span>Settings</button></header>
+        <div class="log-layout">
+          <article class="card panel recent-panel">
+            <div class="panel-heading"><span class="panel-icon" data-icon="history"></span><div><h2>Recent arrivals</h2><p>Predicted travel times compared with actual arrivals.</p></div></div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Recent arrivals table">
+              <table><thead><tr><th scope="col">Reported</th><th scope="col">Predicted</th><th scope="col">Actual</th><th scope="col">Difference</th></tr></thead><tbody id="log-rows"></tbody></table>
+            </div>
+            <div class="button-row log-actions">
+              <button class="button secondary" type="button" id="export-csv"><span data-icon="download"></span>Export CSV</button>
+              <button class="button danger" type="button" id="clear-log">Clear Log</button>
+            </div>
+            <p class="flash" id="log-flash" role="status" hidden></p>
+          </article>
+          <article class="card panel" id="settings-panel">
+            <div class="panel-heading"><span class="panel-icon" data-icon="settings"></span><div><h2>Board settings</h2><p>Set the route and walking comparison.</p></div></div>
+            <form id="settings-form">
+              <fieldset>
+                <legend>Shuttle route</legend>
+                <div class="field-grid">
+                  <label>Board location<input name="stop" maxlength="40" required></label>
+                  <label>Previous stop<input name="previousStop" maxlength="40" required></label>
+                  <label>Default travel time <span class="number-unit"><input name="travelMinutes" type="number" min="1" max="120" required><span>min</span></span></label>
+                  <label>Following shuttle gap <span class="number-unit"><input name="intervalMinutes" type="number" min="1" max="120" required><span>min</span></span></label>
+                </div>
+              </fieldset>
+              <fieldset class="walking-settings">
+                <legend>Walking comparison</legend>
+                <div class="field-grid">
+                  <label>Walking destination<input name="block" maxlength="40" required></label>
+                  <label>Walking time <span class="number-unit"><input name="walkingMinutes" type="number" min="1" max="120" required><span>min</span></span></label>
+                </div>
+              </fieldset>
+              <button type="submit" class="button primary"><span data-icon="check"></span>Save Settings</button>
+              <p class="flash" role="status" hidden></p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="clear-dialog" class="card panel">
+    <form method="dialog">
+      <h2>Clear the arrival log?</h2>
+      <p>This permanently removes all saved arrival records.</p>
+      <div class="button-row">
+        <button class="button secondary" value="cancel" autofocus>Cancel</button>
+        <button class="button danger" value="clear">Clear arrival log</button>
+      </div>
+    </form>
+  </dialog>
+<script>
+'use strict';
+/* ================= CONFIG — edit these two lines ================= */
+// Firebase Realtime Database URL, e.g. 'https://next-shuttle-1234-default-rtdb.firebaseio.com'
+// Leave empty to save data only in this browser (localStorage, no sync between devices).
+const DATABASE_URL = 'https://next-shuttle-66ad7-default-rtdb.asia-southeast1.firebasedatabase.app/';
+const BOARD_CODE = '4821';
+/* ================================================================= */
+
+const DB_PATH = 'nextShuttle';
+const MINUTE_MS = 60_000;
+const MAX_NOTICE_LENGTH = 160;
+const MAX_MINUTES = 120;
+const DEMO_NOTICE = 'Shuttle delayed at Block 30.';
+const defaults = { stop: 'Main Gate', previousStop: 'Block 30', block: 'Block 56', travelMinutes: 4, walkingMinutes: 8, intervalMinutes: 7 };
+const dbUrl = DATABASE_URL ? DATABASE_URL.replace(/\/+$/, '') + '/' + DB_PATH + '.json' : '';
+
+const uid = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+function departure(now, minutes) { return { id: uid(), reportedAt: now, dueAt: now + minutes * MINUTE_MS, minutes }; }
+function initialState(now) {
+  const sample = departure(now - 14 * MINUTE_MS, 4);
+  return { settings: defaults, departures: [departure(now, defaults.travelMinutes)], notice: DEMO_NOTICE,
+    arrivals: [{ ...sample, arrivedAt: sample.reportedAt + 5 * MINUTE_MS, demo: true }], demo: true, updatedAt: now };
+}
+function normalize(b) {
+  // Firebase drops empty arrays and empty strings — restore them.
+  return { settings: { ...defaults, ...(b.settings || {}) }, departures: Object.values(b.departures || []),
+    arrivals: Object.values(b.arrivals || []), notice: b.notice || '', demo: Boolean(b.demo), updatedAt: b.updatedAt ?? null };
+}
+
+async function loadBoard() {
+  let raw;
+  if (dbUrl) {
+    const res = await fetch(dbUrl, { signal: AbortSignal.timeout(8000), cache: 'no-store' });
+    if (!res.ok) throw new Error('The database could not be reached (' + res.status + '). Check DATABASE_URL and rules.');
+    raw = await res.json();
+  } else {
+    try { raw = JSON.parse(localStorage.getItem(DB_PATH) || 'null'); } catch { raw = null; }
+  }
+  if (!raw) { raw = initialState(Date.now()); await saveBoard(raw); }
+  return normalize(raw);
+}
+async function saveBoard(next) {
+  if (dbUrl) {
+    const res = await fetch(dbUrl, { method: 'PUT', body: JSON.stringify(next), signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error('The board could not save that change. Please try again.');
+  } else {
+    try { localStorage.setItem(DB_PATH, JSON.stringify(next)); } catch { throw new Error('This browser blocked local storage.'); }
+  }
+}
+
+function isOperator() { try { return sessionStorage.getItem('shuttle_operator') === BOARD_CODE; } catch { return window.__op === BOARD_CODE; } }
+function setOperator(on) { try { on ? sessionStorage.setItem('shuttle_operator', BOARD_CODE) : sessionStorage.removeItem('shuttle_operator'); } catch { window.__op = on ? BOARD_CODE : ''; } }
+
+function apiError(message) { return new Error(message); }
+function minutesField(value, label, minimum = 1) {
+  if (!Number.isInteger(value) || value < minimum || value > MAX_MINUTES) throw apiError(`${label} must be a whole number from ${minimum} to ${MAX_MINUTES} minutes.`);
+  return value;
+}
+function labelField(value, name) {
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > 40 || /[\r\n\t]/.test(value)) throw apiError(`${name} must contain 1–40 characters on one line.`);
+  return value.trim();
+}
+function stateFor(board, operator) {
+  const { arrivals, ...pub } = board;
+  return { ...pub, boardCode: BOARD_CODE, serverTime: Date.now(), operator, ...(operator ? { arrivals } : {}) };
+}
+
+// Replaces the Node server's /api/* routes.
+async function backend(pathname, body) {
+  let board = await loadBoard();
+  const now = Date.now();
+  const commit = async next => { await saveBoard(next); board = next; };
+  if (pathname === '/api/board') return stateFor(board, isOperator());
+  if (pathname === '/api/connect') {
+    if (body.code !== BOARD_CODE) throw apiError('That board code is incorrect. Check the code on the public board.');
+    setOperator(true);
+    return stateFor(board, true);
+  }
+  if (!isOperator()) throw apiError('Connect to the board to use operator controls.');
+  switch (pathname) {
+    case '/api/disconnect': setOperator(false); return stateFor(board, false);
+    case '/api/report': {
+      const estimate = minutesField(body.minutes, 'Arrival estimate');
+      const departures = board.demo ? [] : [...board.departures];
+      if (departures.length >= 8) throw apiError('Confirm a pending arrival before adding another report.');
+      departures.push(departure(now, estimate));
+      departures.sort((a, b) => a.dueAt - b.dueAt);
+      await commit({ ...board, departures, updatedAt: now, demo: false, notice: board.demo && board.notice === DEMO_NOTICE ? '' : board.notice });
+      break;
+    }
+    case '/api/arrive': {
+      const pending = board.departures.find(item => item.id === body.id);
+      if (!pending) throw apiError('This departure was already updated. Check the current reports.');
+      await commit({ ...board, departures: board.departures.filter(i => i.id !== pending.id),
+        arrivals: [{ ...pending, arrivedAt: now, demo: board.demo }, ...board.arrivals], updatedAt: now });
+      break;
+    }
+    case '/api/notice': {
+      if (typeof body.notice !== 'string' || body.notice.trim().length > MAX_NOTICE_LENGTH) throw apiError(`Keep the board message within ${MAX_NOTICE_LENGTH} characters.`);
+      await commit({ ...board, notice: body.notice.trim(), updatedAt: now });
+      break;
+    }
+    case '/api/settings': {
+      const settings = {
+        stop: labelField(body.stop, 'Board location'), previousStop: labelField(body.previousStop, 'Previous stop'),
+        block: labelField(body.block, 'Walking destination'), travelMinutes: minutesField(body.travelMinutes, 'Travel time'),
+        walkingMinutes: minutesField(body.walkingMinutes, 'Walking time'), intervalMinutes: minutesField(body.intervalMinutes, 'Following shuttle gap'),
+      };
+      await commit({ ...board, settings, updatedAt: now });
+      break;
+    }
+    case '/api/clear-log': await commit({ ...board, arrivals: [] }); break;
+    default: throw apiError('This action was not found.');
+  }
+  return stateFor(board, true);
+}
+
+async function exportCsv() {
+  const board = await loadBoard();
+  const rows = ['Reported at (UTC),Predicted arrival (UTC),Actual arrival (UTC),Predicted seconds,Actual seconds,Difference seconds,Demo',
+    ...board.arrivals.map(({ reportedAt, dueAt, arrivedAt, minutes: p, demo }) => {
+      const actual = Math.round((arrivedAt - reportedAt) / 1000);
+      return [...[reportedAt, dueAt, arrivedAt].map(t => new Date(t).toISOString()), p * 60, actual, actual - p * 60, demo ? 'yes' : 'no'].join(',');
+    })];
+  const url = URL.createObjectURL(new Blob([rows.join('\r\n') + '\r\n'], { type: 'text/csv' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: 'next-shuttle-arrivals.csv' });
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+
+const icons = {
+  bus: '<rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 11h16M8 19v2m8-2v2M8 15h.5m7 0h.5"/>',
+  grid: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-11 0v11"/>',
+  message: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10h7m-7 4h4"/>',
+  history: '<path d="M3 12a9 9 0 1 1 3 6.7M3 7v5h5m4-5v5l3 2"/>',
+  school: '<path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6l6 3 6-3v-6m4-2v6"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+  expand: '<path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/>',
+  signout: '<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m4-12 4 4-4 4m4-4H9"/>',
+  route: '<circle cx="5" cy="17" r="2"/><circle cx="19" cy="7" r="2"/><path d="M7 17h3a2 2 0 0 0 0-4H9a3 3 0 1 1 0-6h8"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  walk: '<circle cx="13" cy="4" r="2"/><path d="m8 21 3-6m5 6-2-5-3-2V8l-3 3-3 1m6-4 4 3 4 1"/>',
+  announcement: '<path d="M4 10v4h4l10 4V6L8 10H4Zm4 4 2 6h3l-2-5m10-4v2"/>',
+  refresh: '<path d="M20 8a8 8 0 1 0-1 10m1-15v5h-5"/>',
+  key: '<circle cx="8" cy="9" r="4"/><path d="m11 12 8 8m-4-4 2-2m0 4 2-2"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="m10 3-.5 2.5-2 .9L5 5.7 3 9l1.7 1.8v2.4L3 15l2 3.3 2.5-.7 2 .9L10 21h4l.5-2.5 2-.9 2.5.7 2-3.3-1.7-1.8v-2.4L21 9l-2-3.3-2.5.7-2-.9L14 3h-4Z"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+};
+
+const $ = id => document.getElementById(id);
+function setText(id, value) {
+  const element = $(id);
+  if (element.textContent !== value) element.textContent = value;
+}
+const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+document.querySelectorAll('[data-icon]').forEach(element => { element.innerHTML = icon(element.dataset.icon); });
+
+const views = { board: 'Public Board', report: 'Report Shuttle', message: 'Board Message', log: 'Arrival Log & Settings' };
+const clockFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+const logFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
+let state;
+let timeOffset = 0;
+let activeView = 'board';
+let connected = false;
+let saving = false;
+let settingsDirty = false;
+let lastDepartures = '';
+let lastLog = '';
+let requestVersion = 0;
+let appliedVersion = 0;
+
+function renderView(focusHeading = false) {
+  const selected = location.hash.slice(1);
+  if (Object.hasOwn(views, selected)) activeView = selected;
+  const showing = activeView === 'board' || state?.operator ? activeView : 'connect';
+  const section = $('view-' + showing);
+  const changed = section.hidden;
+  for (const view of ['board', 'report', 'message', 'log', 'connect']) {
+    $('view-' + view).hidden = view !== showing;
+  }
+  document.querySelectorAll('[data-view]').forEach(link => {
+    if (link.dataset.view === activeView) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  setText('breadcrumb', views[activeView]);
+  $('fullscreen').hidden = activeView !== 'board';
+  $('disconnect').hidden = activeView === 'board' || !state?.operator;
+  document.title = views[activeView] + ' · Next Shuttle';
+  if (changed && focusHeading) {
+    const heading = section.querySelector('h1');
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+}
+
+function timeLeft(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  return [minutes, seconds % 60].map(number => String(number).padStart(2, '0')).join(':');
+}
+
+function metric(id, minutes) {
+  const output = $(id);
+  if (minutes === null) {
+    setText(id, '—');
+    return;
+  }
+  if (output.textContent === minutes + 'min') return;
+  const unit = document.createElement('span');
+  unit.textContent = 'min';
+  output.replaceChildren(String(minutes), unit);
+}
+
+function renderClock() {
+  const now = Date.now();
+  setText('clock', clockFormat.format(now));
+  if (!state) return;
+  const estimatedNow = now + timeOffset;
+  const [first, second] = state.departures;
+  const seconds = first ? Math.max(0, Math.ceil((first.dueAt - estimatedNow) / SECOND)) : null;
+  setText('countdown', first ? timeLeft(seconds) : '--:--');
+  setText('countdown-caption', !first ? 'No shuttle reported' : seconds === 0 ? 'Due · Awaiting confirmation' : 'Minutes : Seconds');
+  const followingAt = second?.dueAt ?? (first ? first.dueAt + state.settings.intervalMinutes * MINUTE : null);
+  const followingMinutes = followingAt ? Math.ceil((followingAt - estimatedNow) / MINUTE) : null;
+  if (followingMinutes !== null && followingMinutes <= 0) setText('following', second ? 'Due' : '—');
+  else metric('following', followingMinutes);
+  setText('following-note', second ? 'Reported departure' : followingMinutes > 0 ? 'Estimated from shuttle gap' : 'No current estimate');
+}
+
+function renderDepartures() {
+  const key = JSON.stringify([state.departures, state.demo]);
+  if (lastDepartures === key) return;
+  lastDepartures = key;
+  const pending = $('pending');
+  pending.replaceChildren();
+  if (!state.departures.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'No shuttles are on the way.';
+    pending.append(empty);
+  }
+  state.departures.forEach((item, index) => {
+    const row = document.createElement('div');
+    row.className = 'pending-row';
+    const description = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = `${state.demo ? 'Demo shuttle' : 'Shuttle ' + (index + 1)} · ${item.minutes} min ETA`;
+    const timing = document.createElement('small');
+    timing.textContent = 'Due at ' + clockFormat.format(item.dueAt);
+    description.append(title, timing);
+    const button = document.createElement('button');
+    button.className = 'button secondary';
+    button.type = 'button';
+    button.textContent = 'Mark Arrived';
+    button.addEventListener('click', () => act(button, $('arrival-flash'), async () => {
+      await request('/api/arrive', { id: item.id });
+      return 'Arrival confirmed and added to the log.';
+    }));
+    row.append(description, button);
+    pending.append(row);
+  });
+}
+
+function formatDuration(seconds) {
+  const parts = [];
+  const minutes = Math.floor(seconds / 60);
+  if (minutes) parts.push(minutes + ' min');
+  if (seconds % 60 || !minutes) parts.push(seconds % 60 + ' s');
+  return parts.join(' ');
+}
+
+function renderLog() {
+  const arrivals = state.arrivals ?? [];
+  const key = JSON.stringify(arrivals);
+  if (key === lastLog) return;
+  lastLog = key;
+  const body = $('log-rows');
+  body.replaceChildren();
+  $('clear-log').hidden = !arrivals.length;
+  if (!arrivals.length) {
+    const cell = body.insertRow().insertCell();
+    cell.colSpan = 4;
+    cell.textContent = 'No arrivals recorded yet.';
+    return;
+  }
+  for (const arrival of arrivals) {
+    const actual = Math.round((arrival.arrivedAt - arrival.reportedAt) / SECOND);
+    const difference = actual - arrival.minutes * 60;
+    const row = body.insertRow();
+    const date = row.insertCell();
+    date.textContent = logFormat.format(arrival.reportedAt);
+    if (arrival.demo) {
+      const demo = document.createElement('small');
+      demo.textContent = 'Demo record';
+      date.append(demo);
+    }
+    row.insertCell().textContent = arrival.minutes + ' min';
+    row.insertCell().textContent = formatDuration(actual);
+    const result = row.insertCell();
+    result.className = difference === 0 ? 'on-time' : difference > 0 ? 'late' : 'early';
+    result.textContent = difference === 0 ? 'On time' : `${difference > 0 ? '+' : '−'}${formatDuration(Math.abs(difference))} · ${result.className}`;
+  }
+}
+
+function setPill(id, label, neutral) {
+  const pill = $(id);
+  pill.classList.toggle('neutral', neutral);
+  pill.querySelector('span').textContent = label;
+}
+
+function renderBoardStatus() {
+  const label = !connected ? 'Offline' : state.demo ? 'Demo data' : 'Board online';
+  setPill('board-status', label, !connected || state.demo);
+}
+
+function fillSettings() {
+  const { elements } = $('settings-form');
+  for (const [name, value] of Object.entries(state.settings)) elements[name].value = value;
+}
+
+function applyState(next, version) {
+  if (version < appliedVersion) return;
+  appliedVersion = version;
+  const operatorChanged = Boolean(state?.operator) !== next.operator;
+  const settingsChanged = JSON.stringify(state?.settings) !== JSON.stringify(next.settings);
+  state = next;
+  timeOffset = next.serverTime - Date.now();
+  connected = true;
+  $('connection-alert').hidden = true;
+
+  const { stop, previousStop, block, walkingMinutes, travelMinutes } = state.settings;
+  for (const id of ['stop-name', 'walk-start', 'map-end', 'route-end', 'connect-stop']) setText(id, stop);
+  for (const id of ['map-start', 'route-start']) setText(id, previousStop);
+  setText('walk-block', block);
+  metric('walking', walkingMinutes);
+  const first = state.departures[0];
+  setText('departure-note', first ? `Reported departure from ${previousStop}` : 'Waiting for a departure report');
+  setText('updated', state.updatedAt ? clockFormat.format(state.updatedAt) : '—');
+  setText('public-code', state.boardCode);
+  setText('report-route', `${previousStop} → ${stop}`);
+  $('custom').placeholder = travelMinutes;
+  setText('travel-default', `Default travel time: ${travelMinutes} min`);
+  const notice = state.notice || 'No active announcements.';
+  setText('public-notice', notice);
+  setText('operator-notice', notice);
+  setPill('notice-status', state.notice ? 'Visible on the Public Board' : 'No message published', !state.notice);
+  if (!settingsDirty && (settingsChanged || operatorChanged)) fillSettings();
+  renderBoardStatus();
+  renderClock();
+  renderDepartures();
+  renderLog();
+  renderView(operatorChanged);
+}
+
+async function request(url, data) {
+  const version = ++requestVersion;
+  const result = await backend(url, data ?? {});
+  applyState(result, version);
+}
+
+function flash(element, message, error = false) {
+  element.textContent = message;
+  element.classList.toggle('error', error);
+  element.hidden = !message;
+}
+
+async function act(button, output, action) {
+  if (saving) return;
+  saving = true;
+  button.disabled = true;
+  if (output) flash(output, '');
+  try {
+    const message = await action();
+    if (output && message) flash(output, message);
+  } catch (error) {
+    const message = error instanceof TypeError || error.name === 'TimeoutError'
+      ? 'Connection interrupted. Check the board before retrying.'
+      : error.message;
+    const target = output || $('connection-alert');
+    flash(target, message, true);
+  } finally {
+    button.disabled = false;
+    saving = false;
+  }
+}
+
+function bindForm(id, handler) {
+  const form = $(id);
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    act(event.submitter || form.querySelector('button[type="submit"]'), form.querySelector('.flash'), () => handler(form));
+  });
+}
+
+bindForm('connect-form', async form => {
+  await request('/api/connect', { code: form.elements.code.value });
+  form.reset();
+});
+$('disconnect').addEventListener('click', () => act($('disconnect'), null, async () => {
+  await request('/api/disconnect', {});
+  settingsDirty = false;
+  fillSettings();
+  for (const id of ['report-form', 'notice-form']) $(id).reset();
+  setText('message-length', '0 / 160');
+  document.querySelectorAll('.operator-view .flash').forEach(item => flash(item, ''));
+  location.hash = 'board';
+}));
+
+const report = $('report-form');
+report.querySelectorAll('input[name="preset"]').forEach(preset => {
+  preset.addEventListener('change', () => { $('custom').value = ''; });
+});
+$('custom').addEventListener('input', () => {
+  const selected = report.querySelector('input[name="preset"]:checked');
+  if (selected) selected.checked = false;
+});
+bindForm('report-form', async form => {
+  const minutes = Number(form.elements.custom.value || form.elements.preset.value || state.settings.travelMinutes);
+  await request('/api/report', { minutes });
+  form.reset();
+  return `Report added. The board has a new ${minutes}-minute arrival estimate.`;
+});
+
+$('message').addEventListener('input', () => setText('message-length', $('message').value.length + ' / 160'));
+bindForm('notice-form', async form => {
+  const notice = form.elements.notice.value.trim();
+  if (!notice) throw new Error('Enter a message before publishing.');
+  await request('/api/notice', { notice });
+  form.reset();
+  setText('message-length', '0 / 160');
+  return 'Published. Your message is visible on the Public Board.';
+});
+$('clear-message').addEventListener('click', event => act(event.currentTarget, $('notice-form').querySelector('.flash'), async () => {
+  await request('/api/notice', { notice: '' });
+  return 'Cleared. The message was removed from the Public Board.';
+}));
+
+$('settings-form').addEventListener('input', () => {
+  settingsDirty = true;
+  flash($('settings-form').querySelector('.flash'), '');
+});
+bindForm('settings-form', async form => {
+  const values = Object.fromEntries(new FormData(form));
+  for (const key of ['travelMinutes', 'walkingMinutes', 'intervalMinutes']) values[key] = Number(values[key]);
+  await request('/api/settings', values);
+  settingsDirty = false;
+  fillSettings();
+  return 'Settings saved. The Public Board is up to date.';
+});
+$('export-csv').addEventListener('click', event => act(event.currentTarget, $('log-flash'), async () => { await exportCsv(); }));
+$('settings-jump').addEventListener('click', () => {
+  const heading = $('settings-panel').querySelector('h2');
+  heading.tabIndex = -1;
+  heading.focus();
+  $('settings-panel').scrollIntoView({ block: 'start' });
+});
+const dialog = $('clear-dialog');
+$('clear-log').addEventListener('click', () => {
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+});
+dialog.addEventListener('close', () => {
+  if (dialog.returnValue !== 'clear') return;
+  act($('clear-log'), $('log-flash'), async () => {
+    await request('/api/clear-log', {});
+    return 'Arrival log cleared.';
+  });
+});
+
+function updateFullscreen() {
+  const enabled = document.fullscreenElement || document.body.classList.contains('board-fullscreen');
+  setText('fullscreen-label', enabled ? 'Exit fullscreen' : 'Fullscreen');
+  $('fullscreen').setAttribute('aria-pressed', Boolean(enabled));
+}
+$('fullscreen').addEventListener('click', async () => {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else if (document.body.classList.contains('board-fullscreen')) document.body.classList.remove('board-fullscreen');
+  else {
+    try { await document.documentElement.requestFullscreen(); }
+    catch { document.body.classList.add('board-fullscreen'); }
+  }
+  updateFullscreen();
+});
+document.addEventListener('fullscreenchange', updateFullscreen);
+window.addEventListener('hashchange', () => renderView(true));
+
+async function poll() {
+  try {
+    if (!saving) await request('/api/board');
+  } catch {
+    connected = false;
+    if (state) renderBoardStatus();
+    else setPill('board-status', 'Offline', true);
+    flash($('connection-alert'), 'Connection interrupted. Trying to reconnect…', true);
+  } finally {
+    setTimeout(poll, 2000);
+  }
+}
+
+function drawOnResize(canvas, draw) {
+  const observer = new ResizeObserver(() => {
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(ratio, ratio);
+    draw(ctx, width, height);
+  });
+  observer.observe(canvas);
+}
+
+drawOnResize($('hero-lines'), (ctx, width, height) => {
+  const glow = ctx.createLinearGradient(0, 0, width, height);
+  glow.addColorStop(0, '#14263f');
+  glow.addColorStop(1, '#1b3956');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, width, height);
+  ctx.fillStyle = '#92bcd229';
+  for (let x = width * .61; x < width; x += 14) {
+    for (let y = 8; y < height; y += 14) ctx.fillRect(x, y, 1, 1);
+  }
+  ctx.strokeStyle = '#72a9b83e';
+  ctx.lineWidth = 1.6;
+  for (const offset of [-17, 0, 17]) {
+    ctx.beginPath();
+    ctx.moveTo(width * .59, height + offset);
+    ctx.lineTo(width * .82, height * .58 + offset);
+    ctx.lineTo(width * .82, height * .32 + offset);
+    ctx.lineTo(width + 10, height * .04 + offset);
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.arc(width * .82, height * .58, 7, 0, 2 * Math.PI);
+  ctx.fillStyle = '#23706e';
+  ctx.fill();
+  ctx.strokeStyle = '#8de6b58c';
+  ctx.stroke();
+});
+
+drawOnResize($('route-map'), (ctx, width, height) => {
+  const x = value => width * value;
+  const y = value => height * value;
+  function line(points, color, size) {
+    ctx.beginPath();
+    points.forEach(([left, top], index) => index ? ctx.lineTo(x(left), y(top)) : ctx.moveTo(x(left), y(top)));
+    ctx.lineWidth = size;
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+  function parcel(points, color) {
+    ctx.beginPath();
+    points.forEach(([left, top], index) => index ? ctx.lineTo(x(left), y(top)) : ctx.moveTo(x(left), y(top)));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  ctx.fillStyle = '#eaf1ec';
+  ctx.fillRect(0, 0, width, height);
+  parcel([[0, 0], [.38, 0], [.24, .34], [0, .46]], '#dcebe0');
+  parcel([[.64, .74], [.80, .57], [1, .66], [1, 1], [.69, 1]], '#dcebe0');
+  parcel([[0, .78], [.24, .76], [.34, 1], [0, 1]], '#dfece1');
+  const streets = [
+    [[-.06, .24], [.22, .38], [.53, .32], [.74, .11], [1.02, .15]],
+    [[.09, -.06], [.18, .23], [.33, .51], [.24, .86], [.26, 1.02]],
+    [[.48, -.04], [.46, .15], [.52, .34], [.54, .62], [.68, .82], [.72, 1.07]],
+    [[.90, -.05], [.79, .27], [.67, .56], [.73, .64], [1.02, .74]],
+    [[-.04, .82], [.27, .74], [.44, .63], [.64, .64], [.91, .40], [1.05, .40]],
+    [[.02, .57], [.20, .54], [.33, .51], [.57, .43], [.93, .49], [1.02, .61]],
+    [[.31, 1.02], [.44, .84], [.69, .81], [1.06, .84]],
+  ];
+  streets.forEach(points => {
+    line(points, '#d9e4dc', 9);
+    line(points, '#fafcf8', 6);
+  });
+  const buildings = [
+    [.27, .16, .08, .08], [.33, .082, .065, .064], [.09, .37, .06, .11], [.25, .40, .065, .04],
+    [.35, .28, .08, .06], [.59, .20, .08, .06], [.69, .24, .05, .06], [.85, .20, .075, .10],
+    [.91, .30, .06, .055], [.79, .47, .07, .06], [.77, .69, .07, .05], [.44, .70, .060, .06],
+    [.34, .78, .065, .05], [.47, .92, .085, .05], [.12, .88, .075, .045], [.07, .63, .075, .045],
+  ];
+  ctx.fillStyle = '#cddcd4';
+  buildings.forEach(([left, top, w, h]) => ctx.fillRect(x(left), y(top), x(w), y(h)));
+  const route = [[.21, .65], [.37, .65], [.44, .52], [.58, .52], [.65, .42], [.70, .42], [.79, .31]];
+  line(route, '#f8fcf9', 11);
+  line(route, '#287c6e', 5);
+  for (const [left, top, fill] of [[.21, .65, '#fcfffc'], [.79, .31, '#287c6e']]) {
+    ctx.beginPath();
+    ctx.arc(x(left), y(top), 7, 0, 2 * Math.PI);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = fill === '#fcfffc' ? '#287c6e' : '#fcfffc';
+    ctx.stroke();
+  }
+});
+
+renderView();
+renderClock();
+updateFullscreen();
+setInterval(renderClock, 250);
+poll();
+
+</script>
+</body>
+</html>
